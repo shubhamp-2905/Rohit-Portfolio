@@ -1,0 +1,70 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #F9F7F2;
+    --card: #FFFFFF;
+    --accent: #E8960F;
+    --text-main: #1A1A1A;
+    --text-muted: #888888;
+    --border-light: #E8E4DC;
+    --grid-opacity: 0.04;
+  }
+
+  [data-theme='dark'] {
+    --background: #0D0D0D;
+    --card: #161616;
+    --accent: #F5A623;
+    --text-main: #EAEAEA;
+    --text-muted: #888888;
+    --border-light: #252525;
+    --grid-opacity: 0.02;
+  }
+
+  body {
+    @apply bg-[var(--background)] text-[var(--text-main)] font-body antialiased transition-colors duration-500 ease-in-out;
+    background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 50%),
+                radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 50%),
+                var(--background);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: 
+      linear-gradient(to right, var(--text-main) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--text-main) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+    opacity: var(--grid-opacity);
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 20px var(--accent);
+  }
+  .box-shadow-glow {
+    box-shadow: 0 0 20px var(--accent);
+  }
+  .glass-nav {
+    background-color: color-mix(in srgb, var(--card) 70%, transparent);
+    @apply backdrop-blur-md border-b border-[var(--border-light)];
+  }
+  .glass-card {
+    background-color: color-mix(in srgb, var(--card) 90%, transparent);
+    @apply backdrop-blur-sm border border-[var(--border-light)];
+  }
+}
+
+/* Custom Selection */
+::selection {
+  background: var(--accent);
+  color: #0D0D0D;
+}
